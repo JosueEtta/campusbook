@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusBooks</title>
+  <style>
+    :root { --bg:#f6f7fb; --card:#fff; --text:#1d2433; --muted:#667085; --brand:#2f5bea; --err:#b42318; --ok:#067647; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#12151d; --card:#1b2030; --text:#e8ebf3; --muted:#9aa4b8; --brand:#6d8cff; --err:#ff8a80; --ok:#5fd39b; } }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 1.5rem; }
+    main { max-width: 760px; margin: auto; }
+    section { background: var(--card); border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+    h1 { margin-top: 0; } h2 { margin-top: 0; font-size: 1.1rem; }
+    input, select, button { font: inherit; padding: .5rem .6rem; margin: .2rem .2rem .2rem 0; border-radius: 6px; border: 1px solid var(--muted); background: transparent; color: inherit; }
+    button { background: var(--brand); color: #fff; border: none; cursor: pointer; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    ul { list-style: none; padding: 0; margin: .5rem 0 0; }
+    li { padding: .5rem 0; border-bottom: 1px solid color-mix(in srgb, var(--muted) 30%, transparent); }
+    .status-sold { color: var(--err); } .status-available { color: var(--ok); }
+    .msg { margin: .4rem 0; min-height: 1.2em; } .error { color: var(--err); } .ok { color: var(--ok); }
+  </style>
+</head>
+<body>
+<main>
+  <h1>CampusBooks</h1>
+
+  <section>
+    <h2>Listings</h2>
+    <button id="loadBtn">Load books</button>
+    <div id="listMsg" class="msg"></div>
+    <ul id="bookList"></ul>
+  </section>
+
+  <section>
+    <h2>Log in</h2>
+    <input id="email" type="email" placeholder="Email">
+    <input id="password" type="password" placeholder="Password">
+    <button id="loginBtn">Log in</button>
+    <div id="loginMsg" class="msg"></div>
+  </section>
+
+  <section>
+    <h2>Add book</h2>
+    <input id="title" placeholder="Title">
+    <input id="author" placeholder="Author">
+    <input id="price" type="number" min="0" placeholder="Price">
+    <button id="addBtn">Add book</button>
+    <div id="addMsg" class="msg"></div>
+  </section>
+</main>
+<script type="module" src="js/script.js"></script>
+</body>
+</html>
